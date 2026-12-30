@@ -10,7 +10,7 @@ errors=[]
 for f in snapshot['files']:
  p=root/f['path']
  if not p.is_file():errors.append('missing '+f['path']);continue
- if '--snapshot' in sys.argv or f['path']=='LICENSE' or p.suffix in {'.png','.webp'}:
+ if '--snapshot' in sys.argv or f['path']=='LICENSE' or p.suffix in {'.png','.webp','.tgz'}:
   if hashlib.sha256(p.read_bytes()).hexdigest()!=f['sha256']:errors.append('hash mismatch '+f['path'])
  if f['mode']=='100755' and not p.stat().st_mode & 0o111:errors.append('lost executable bit '+f['path'])
  if f['sha256']!=f['source_sha256'] and not f['change']:errors.append('unexplained change '+f['path'])

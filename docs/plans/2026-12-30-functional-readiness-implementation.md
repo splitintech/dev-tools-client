@@ -59,3 +59,16 @@ Keep the prior facade and its vendored dependencies paired for rollback. Disable
 - [retry.ts](https://github.com/splitintech/dev-tools-client/blob/c3542137357660a8a9885c7522118d76faeb3090/retry.ts)
 - [operations.ts](https://github.com/splitintech/dev-tools-client/blob/c3542137357660a8a9885c7522118d76faeb3090/operations.ts)
 - [scripts/check-packed.mjs](https://github.com/splitintech/dev-tools-client/blob/c3542137357660a8a9885c7522118d76faeb3090/scripts/check-packed.mjs)
+
+## Implementation acceptance
+
+30 December 2026 · Distribution is from a reviewed Git commit and its npm tarball. The anonymous [exact-version registry lookup](https://registry.npmjs.org/@splitin%2Fdev-tools-client/0.1.0) returned HTTP 404.
+
+| Step | Acceptance evidence |
+| --- | --- |
+| 1. Public imports and isolation | [The import inventory](../../README.md#choose-an-import) maps all seven exports and their host requirements. The clean consumer harness validates all eleven bundled SDK packages, strict peer resolution, one host React runtime and an independently resolved public host SDK at 0.1.0-beta.0. Both production builds exercise the imports and the browser asserts the installed stylesheet. |
+| 2. Authenticated host journey | A loopback HTTP fixture issues an HttpOnly session cookie after login and enforces ownership on case reads and retries. The browser checks pending review, close and reopen, authoritative refresh and retry, terminal state after reload, expired-case state, reauthentication, and generic 404 responses for a second account. |
+| 3. Integration corrections | The original tarball installed but npm marked each bundled SDK dependency invalid because its manifest referenced a source-only vendor file path. The packed manifest now declares exact 0.1.0-beta.1 versions and the source lockfile resolves the same original vendored bytes. The harness checks `npm ls --all`, excludes server packages from browser builds, and races two retry requests with the same key, requiring one durable-in-fixture decision and identical responses. A new retry after the terminal decision is rejected with 409. |
+| 4. Distribution and support | [The source install procedure](../../README.md#install-from-reviewed-source) records checkout, verification, packaging and clean-host install commands. The default qualified matrix is React 18.3.1 and 19.2.8 with esbuild 0.27.2 and Vite 7.3.8 in Chromium. Every matrix run checks the tarball integrity and the nested SDK versions. GitHub Actions runs the suite on Node 22 and 24. |
+
+The fixture stores synthetic cases in memory and makes its own authentication and state decisions. An integrating host team owns qualification with its identity service and provider, including production case ownership, retry policy and callbacks. A registry release, if selected later, requires the npm scope owner to publish and verify the chosen artifact.
