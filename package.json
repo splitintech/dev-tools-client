@@ -13,17 +13,17 @@
     "./styles.css": "./styles.css"
   },
   "dependencies": {
-    "@splitin/verification-adapter-persona": "file:vendor/splitin-verification-adapter-persona-0.1.0-beta.1.tgz",
-    "@splitin/verification-adapter-plaid-idv": "file:vendor/splitin-verification-adapter-plaid-idv-0.1.0-beta.1.tgz",
-    "@splitin/verification-adapter-sdk": "file:vendor/splitin-verification-adapter-sdk-0.1.0-beta.1.tgz",
-    "@splitin/verification-adapter-stripe-identity": "file:vendor/splitin-verification-adapter-stripe-identity-0.1.0-beta.1.tgz",
-    "@splitin/verification-cli": "file:vendor/splitin-verification-cli-0.1.0-beta.1.tgz",
-    "@splitin/verification-compat-splitin-v2": "file:vendor/splitin-verification-compat-splitin-v2-0.1.0-beta.1.tgz",
-    "@splitin/verification-engine": "file:vendor/splitin-verification-engine-0.1.0-beta.1.tgz",
-    "@splitin/verification-postgres": "file:vendor/splitin-verification-postgres-0.1.0-beta.1.tgz",
-    "@splitin/verification-react": "file:vendor/splitin-verification-react-0.1.0-beta.1.tgz",
-    "@splitin/verification-server": "file:vendor/splitin-verification-server-0.1.0-beta.1.tgz",
-    "@splitin/verification-web": "file:vendor/splitin-verification-web-0.1.0-beta.1.tgz"
+    "@splitin/verification-adapter-persona": "0.1.0-beta.1",
+    "@splitin/verification-adapter-plaid-idv": "0.1.0-beta.1",
+    "@splitin/verification-adapter-sdk": "0.1.0-beta.1",
+    "@splitin/verification-adapter-stripe-identity": "0.1.0-beta.1",
+    "@splitin/verification-cli": "0.1.0-beta.1",
+    "@splitin/verification-compat-splitin-v2": "0.1.0-beta.1",
+    "@splitin/verification-engine": "0.1.0-beta.1",
+    "@splitin/verification-postgres": "0.1.0-beta.1",
+    "@splitin/verification-react": "0.1.0-beta.1",
+    "@splitin/verification-server": "0.1.0-beta.1",
+    "@splitin/verification-web": "0.1.0-beta.1"
   },
   "license": "MIT",
   "files": [
@@ -58,7 +58,9 @@
     "test": "node scripts/check-packed.mjs"
   },
   "devDependencies": {
-    "esbuild": "0.27.2"
+    "esbuild": "0.27.2",
+    "playwright": "1.65.1",
+    "vite": "7.3.8"
   },
   "peerDependencies": {
     "react": "^18.0.0 || ^19.0.0",
